@@ -34,7 +34,9 @@ public class User {
     @Column(name = "Status", length = 20)
     private String status = "ACTIVE";
 
-    @Column(name = "CreatedAt" ,updatable = false)
-    @CreationTimestamp
-    private LocalDateTime createdAt;
+    @Column(name = "Phone_number", length = 15)
+    private String phoneNumber;
+
+    @Column(name = "Address")
+    private String address;
 }

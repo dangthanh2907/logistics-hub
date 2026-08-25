@@ -31,7 +31,37 @@ public class UserService {
         existingUser.setUsername(userdetail.getUsername());
         existingUser.setRole(userdetail.getRole());
         existingUser.setStatus(userdetail.getStatus());
+        existingUser.setAddress(userdetail.getAddress());
         return userRepository.save(existingUser); // gọi userRepo để thực hiện với database và lưu
     }
+
+
+    //hàm vô hiệu hoá user
+    public User deactivateUser(Long id){
+        User existingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("Không tìm thấy user với id: "+ id) );
+        existingUser.setStatus("INACTIVE");
+        return userRepository.save(existingUser);
+    }
+
+    //hàm kích hoajt lại user
+    public User reactivateUser(Long id){
+        User existingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("Không tìm thấy user với id: "+ id) );
+        existingUser.setStatus("ACTIVE");
+        return userRepository.save(existingUser);
+    }
+
+    //hafm tìm kiếm user theo username
+    public List<User> searchUser(String keyword){
+        if(keyword == null || keyword.trim().isEmpty()){
+            throw new RuntimeException("Từ khoá tìm kiếm không được để trống");
+        }
+        List<User> users = userRepository.searchUser(keyword.trim());
+        if(users.isEmpty()){
+            throw new RuntimeException("Không tìm thấy user");
+        }
+        return users;
+    }
+
+
 
 }
