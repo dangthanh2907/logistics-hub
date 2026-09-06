@@ -39,6 +39,9 @@ public class DriverProfile {
     @Column(name = "Location_current",length = 100)
     private String location_current;
 
+    @Column(name = "Status", length = 20)
+    private String status_work = "OFFLINE"; //AVAILABLE ,BUSY,AVAILABLE
+
 
 
 

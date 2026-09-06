@@ -4,5 +4,9 @@ import dangthanh.logistics_hub.entity.Order;
 import dangthanh.logistics_hub.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 public interface OrderRepository extends JpaRepository<Order,Long> {
+    List<Order> findAllByStatusAndDriverprofileIsNull(String status); // tìm kiếm các order có status là PENDING và chưa có tài xế là driverisnull "
+    List<Order> findAllByDriverprofile_Driveid(Long driveid);
 }

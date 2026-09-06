@@ -43,14 +43,14 @@ public class Order {
     private BigDecimal codAmount;
 
     @Column(name = "Status", length = 30)
-    private String status = "PENDING";
+    private String status = "PENDING"; //PENDING → ASSIGNED → DELIVERING → DELIVERED
 
     @ManyToOne
     @JoinColumn(name = "UserId",nullable = false)
     private User user;
 
     @ManyToOne
-    @JoinColumn(name = "DriveID",nullable = false)
+    @JoinColumn(name = "DriveID",nullable = true)
     private DriverProfile driverprofile;
 
     @Column(name = "CreatedAt", updatable = false)
