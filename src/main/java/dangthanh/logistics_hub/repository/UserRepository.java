@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User,Long> {
@@ -16,5 +17,5 @@ public interface UserRepository extends JpaRepository<User,Long> {
     @Query("SELECT u FROM User u WHERE u.username LIKE %:keyword%  OR u.phoneNumber LIKE %:keyword% OR  u.role LIKE %:keyword%")
     List<User> searchUser(@Param("keyword") String keyword); //param để lấy keywold để vào câu query
 
-
+    Optional<User> findByUsername(String username);// optional là 1 class java dùng để chưuas 1  giá trị có thể có hoặc không có, bởi vì chỉ tùm đúng 1 user nên dùng findby
 }

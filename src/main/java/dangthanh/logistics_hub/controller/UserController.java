@@ -20,11 +20,10 @@ public class UserController {
         return userService.getAlluser(); // laasy user từ service
     }
 
-    @PostMapping // đánh dấu hàm POST tạo dữ lệu
-    public User createUser(@RequestBody User user){ //@RequestBody để nói với springboot rằng là hãy lấy dữ liệu ở phn body request
-        return userService.create_user(user);
-    }
-
+//    @PostMapping // đánh dấu hàm POST tạo dữ lệu
+//    public User createUser(@RequestBody User user){ //@RequestBody để nói với springboot rằng là hãy lấy dữ liệu ở phn body request
+//        return userService.create_user(user);
+//    }
 
     @PutMapping("/{id}") // đánh dấu hàm PUT để cập nhật , {id} là chỗ trống để nhận ID từ URL.
     public User updateUser(@PathVariable Long id ,@RequestBody User user){ //PathVariable để chộp lấy id ở URL

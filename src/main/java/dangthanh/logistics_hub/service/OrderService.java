@@ -3,11 +3,14 @@ package dangthanh.logistics_hub.service;
 import dangthanh.logistics_hub.dto.OrderResponseDTO;
 import dangthanh.logistics_hub.entity.DriverProfile;
 import dangthanh.logistics_hub.entity.Order;
+import dangthanh.logistics_hub.entity.User;
 import dangthanh.logistics_hub.repository.DriverRepository;
 import dangthanh.logistics_hub.repository.OrderRepository;
+import dangthanh.logistics_hub.repository.UserRepository;
 import jakarta.transaction.Transactional;
-import lombok.Builder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -17,11 +20,21 @@ public class OrderService {
     //gọi repository để làm việc với database
     private OrderRepository orderRepository;
 
+    @Autowired
+    private UserRepository userRepository;
     // gọi repository
     @Autowired
     private DriverRepository driverRepository;
     // hàm tạo order
-    public Order createOrder (Order order){
+    public Order createOrder (Order order ){
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication(); // SecurityContextHolder class của Spring Security dùng để truy cập SecurityContext của request hiện tại.
+        String username = authentication.getName();
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() ->
+                        new RuntimeException("Không tìm thấy User"));
+
+        order.setUser(user);
         return orderRepository.save(order); // lưu order
     }
 
@@ -50,7 +63,7 @@ public class OrderService {
     public OrderResponseDTO assignDriver(Long orderId, Long driverId){
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         DriverProfile driverProfile = driverRepository.findById(driverId).orElseThrow(()-> new RuntimeException("Không tìm thấy tài xế"));
-        if(order.getDriverprofile() != null || order.getStatus().equals("PENDING")) {
+        if(order.getDriverprofile() != null || !order.getStatus().equals("PENDING")) {
             throw new RuntimeException("Đơn hàng đã có tài xế ");
         }
         if(driverProfile.getLicensePlace() == null){

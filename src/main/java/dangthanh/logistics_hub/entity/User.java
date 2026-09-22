@@ -31,6 +31,7 @@ public class User {
     @Column(name = "Role", length = 20,nullable = false )
     private String role;
 
+    @Builder.Default
     @Column(name = "Status", length = 20)
     private String status = "ACTIVE";
 
