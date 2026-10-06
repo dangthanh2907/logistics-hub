@@ -42,6 +42,9 @@ public class Order {
     @Column(name = "CodAmount")
     private BigDecimal codAmount;
 
+    @Column(name = "weight")
+    private String weight;
+
     @Column(name = "Status", length = 30)
     private String status = "PENDING"; //PENDING → ASSIGNED → DELIVERING → DELIVERED
 
@@ -56,6 +59,35 @@ public class Order {
     @Column(name = "CreatedAt", updatable = false)
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @Version
+    @Column(name = "version")
+    private Long version;
+
+    @Column(name = "Note",nullable = true)
+    private String note;
+
+
+    //
+
+    @Column(name = "AssignedAt")
+    private LocalDateTime assignedAt;     // Giờ tài xế bấm nhận đơn
+
+    @Column(name = "ArrivedPickupAt")
+    private LocalDateTime arrivedPickupAt; // Giờ tài xế đến nơi lấy
+
+    @Column(name = "PickedUpAt")
+    private LocalDateTime pickedUpAt;      // Giờ đã lấy hàng
+
+    @Column(name = "ArrivedDeliveryAt")
+    private LocalDateTime arrivedDeliveryAt; // Giờ đã đến nơi giao
+
+    @Column(name = "DeliveredAt")
+    private LocalDateTime deliveredAt;
+
+
+
+
 
     // Hàm này sẽ tự động chạy ngay trước khi Hibernate lưu đơn hàng xuống Database
     @PrePersist

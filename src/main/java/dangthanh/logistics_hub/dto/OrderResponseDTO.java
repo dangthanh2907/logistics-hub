@@ -9,6 +9,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Date;
+
 @Data
 @Builder
 @NoArgsConstructor //lombok: tự đông sinh constructer rỗng
@@ -22,6 +25,15 @@ public class OrderResponseDTO {
     private String recipientAddress;
     private BigDecimal codAmount;
     private String status;
+    private String note;
+    private String weight;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime assignedAt;
+    private LocalDateTime arrivedPickupAt;
+    private LocalDateTime pickedUpAt;
+    private LocalDateTime arrivedDeliveryAt;
+    private LocalDateTime deliveredAt;
 
     private String senderName;
     private String senderPhone;

@@ -37,9 +37,9 @@ public class OrderController {
     }
 
     @PreAuthorize("hasRole('DRIVER')")
-    @GetMapping("/driver/{driver_Id}") //hàm lấy các order theo id_driver
-    public List<OrderResponseDTO> getAllorderIddriver(@PathVariable Long driver_Id){
-        return orderService.getALLorder_dto(driver_Id);
+    @GetMapping("/driver") //hàm lấy các order theo id_driver
+    public List<OrderResponseDTO> getAllorderIddriver(){
+        return orderService.getALLorder_dto();
     }
 
 
@@ -53,9 +53,15 @@ public class OrderController {
 
     //hàm put để cập nhật trạng thái đơn hàng từ pending thành assign và gán thông tin driver vào
     @PreAuthorize("hasRole('DRIVER')")
-    @PutMapping("/{orderId}/assign/{driverId}")
-    public OrderResponseDTO changeAssignOrder(@PathVariable Long orderId, @PathVariable Long driverId){
-        return orderService.assignDriver(orderId,driverId);
+    @PutMapping("/{orderId}/assign")
+    public OrderResponseDTO changeAssignOrder(@PathVariable Long orderId ){
+        return orderService.assignDriver(orderId);
+    }
+
+    @PreAuthorize("hasRole('DRIVER')")
+    @PutMapping("/{orderId}/arrived_pickingup")
+    public  OrderResponseDTO changearrived_pickingupOrder(@PathVariable Long orderId){
+        return orderService.changestatusArrived_pickingup(orderId);
     }
 
 }

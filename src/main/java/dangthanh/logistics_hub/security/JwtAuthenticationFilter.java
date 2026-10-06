@@ -26,6 +26,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter { //OncePerReq
     @Autowired // bean tự tìm class phù hợp để new Object
     private JwtUtils jwtUtils; // gọi máy tạo thẻ , lấy tên username , kiểm tra signiture
 
+
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException { // khai bào rằng hàm này có thể có lỗi ServletException : lỗi xử lý reqquest/ repsponse còn IOException : inout,output , hàm này khai báo răằng lỗi có thể đưau ra ngoài hàm và để cho hàm nơi gọi hàm này có thể xử lý, bởi vì try catch chỉ để bắt lỗi wjt thôi còn mọi lỗi khác nên để ở ngoaif
             try {

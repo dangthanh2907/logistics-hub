@@ -29,6 +29,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser (@RequestBody LoginRequest loginRequest) {//ResponseEntity đại diện cho toàn bộ http respone trả về front end <?> bởi vì class này có thể trả về 1 json hoặc 1 String lỗi nên để ?
+
         User user = userRepository.findByUsername(loginRequest.getUsername()).orElseThrow(()-> new RuntimeException("Không tìm thấy tài khoản"));// vì optinal trả về 2 trường hợp nên phải có orElse để khi optinal trống thì nép lỗi còn khi có user thì gắn vào user
         if(!passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash())){
             throw new RuntimeException("Mật khẩu không chính xác");
