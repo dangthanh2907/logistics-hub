@@ -39,8 +39,17 @@ public class Order {
     @Column(name = "RecipientAddress", nullable = false)
     private String recipientAddress;
 
-    @Column(name = "CodAmount")
-    private BigDecimal codAmount;
+    @Column(name = "SenderName", nullable = false)
+    private String senderName;
+
+    @Column(name = "SenderPhone", length = 15, nullable = false)
+    private String senderPhone;
+
+    @Column(name = "SenderAddress", nullable = false)
+    private String senderAddress;
+
+    @Column(name = "Payment")
+    private BigDecimal payment;
 
     @Column(name = "weight")
     private String weight;
@@ -68,7 +77,8 @@ public class Order {
     private String note;
 
 
-    //
+    @Column(name = "PickupDeadline", nullable = true)
+    private LocalDateTime pickupDeadline; // hạn đến kaasy hàng của tìa xế
 
     @Column(name = "AssignedAt")
     private LocalDateTime assignedAt;     // Giờ tài xế bấm nhận đơn
@@ -85,6 +95,11 @@ public class Order {
     @Column(name = "DeliveredAt")
     private LocalDateTime deliveredAt;
 
+    @JoinColumn(name = "SealNumber",nullable = true)
+    private String sealNumber;
+
+    @Column(length = 1000)
+    private String imageUrl;
 
 
 

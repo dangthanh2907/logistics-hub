@@ -12,4 +12,5 @@ public interface OrderRepository extends JpaRepository<Order,Long> {
 
     List<Order> findAllByDriverprofile_User_Username(String username); // kiếm các đơn hàng theo tài xế
 
+    List<Order> findByStatusAndDriverprofile_User_Username(String status,String username); //kiếm order theo status
 }

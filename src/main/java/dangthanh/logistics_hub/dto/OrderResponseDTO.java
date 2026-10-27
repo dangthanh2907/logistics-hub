@@ -23,10 +23,12 @@ public class OrderResponseDTO {
     private String recipientName;
     private String recipientPhone;
     private String recipientAddress;
-    private BigDecimal codAmount;
+    private BigDecimal payment;
     private String status;
     private String note;
     private String weight;
+    private String sealNumber;
+    private String imageUrl;
 
     private LocalDateTime createdAt;
     private LocalDateTime assignedAt;
@@ -34,10 +36,12 @@ public class OrderResponseDTO {
     private LocalDateTime pickedUpAt;
     private LocalDateTime arrivedDeliveryAt;
     private LocalDateTime deliveredAt;
+    private LocalDateTime pickupDeadline;
 
     private String senderName;
     private String senderPhone;
     private String senderAddress;
+
 
     private String driverName;
     private String driverPhone;
