@@ -9,4 +9,5 @@ import lombok.Data;
 public class JwtResponse {
     private String token;
     private String role;
+
 }

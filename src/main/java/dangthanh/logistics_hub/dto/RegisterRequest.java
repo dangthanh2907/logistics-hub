@@ -6,7 +6,9 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class RegisterRequest {
-    private String username;
+    private String fullname;
+    private String phonenumber;
     private String password;
     private String role;
+    private String email;
 }

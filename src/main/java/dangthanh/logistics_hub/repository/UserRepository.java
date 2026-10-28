@@ -14,8 +14,10 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User,Long> {
 
     // phương thức tìm kiếm user , vì reposi làm việc với database nên đặt truy vn ở đây
-    @Query("SELECT u FROM User u WHERE u.username LIKE %:keyword%  OR u.phoneNumber LIKE %:keyword% OR  u.role LIKE %:keyword%")
-    List<User> searchUser(@Param("keyword") String keyword); //param để lấy keywold để vào câu query
+//    @Query("SELECT u FROM User u WHERE u.Fullname LIKE %:keyword%  OR u.phoneNumber LIKE %:keyword% OR  u.role LIKE %:keyword%")
+//    List<User> searchUser(@Param("keyword") String keyword); //param để lấy keywold để vào câu query
 
-    Optional<User> findByUsername(String username);// optional là 1 class java dùng để chưuas 1  giá trị có thể có hoặc không có, bởi vì chỉ tùm đúng 1 user nên dùng findby
+
+    Optional<User> findByPhoneNumber(String fullname);// optional là 1 class java dùng để chưuas 1  giá trị có thể có hoặc không có, bởi vì chỉ tùm đúng 1 user nên dùng findby
 }
+

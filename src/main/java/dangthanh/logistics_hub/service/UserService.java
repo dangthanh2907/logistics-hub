@@ -1,13 +1,18 @@
 package dangthanh.logistics_hub.service;
 
+import dangthanh.logistics_hub.dto.UserResposeDTO;
 import dangthanh.logistics_hub.entity.Order;
 import dangthanh.logistics_hub.entity.User;
 import dangthanh.logistics_hub.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service // báo cho springboot biết rằng đây là tầng xử lý nghiệp vụ
 public class UserService {
     @Autowired
@@ -29,7 +34,7 @@ public class UserService {
     //hàm update user
     public User updateUser(Long id,User userdetail){
         User existingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("Không tìm thấy user với id: "+ id));
-        existingUser.setUsername(userdetail.getUsername());
+        existingUser.setPhoneNumber(userdetail.getPhoneNumber());
         existingUser.setRole(userdetail.getRole());
         existingUser.setStatus(userdetail.getStatus());
         existingUser.setAddress(userdetail.getAddress());
@@ -52,16 +57,34 @@ public class UserService {
     }
 
     //hafm tìm kiếm user theo username
-    public List<User> searchUser(String keyword){
-        if(keyword == null || keyword.trim().isEmpty()){
-            throw new RuntimeException("Từ khoá tìm kiếm không được để trống");
-        }
-        List<User> users = userRepository.searchUser(keyword.trim());
-        if(users.isEmpty()){
-            throw new RuntimeException("Không tìm thấy user");
-        }
-        return users;
+    public UserResposeDTO searchUser(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String phonenumber = authentication.getName();// lấy  Phonenumber
+        User user = userRepository.findByPhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy user"));
+        System.out.println("Thong tin user khi request:"+ user);
+        return convert(user);
     }
+
+
+    //hàm lấy thông tin của user
+    public UserResposeDTO convert(User user){
+        UserResposeDTO userResposeDTO = UserResposeDTO.builder()
+                .fullName(user.getFullName())
+                .phoneNumer(user.getPhoneNumber())
+                .address(user.getAddress())
+                .build();
+        return userResposeDTO;
+    }
+//    public List<User> searchUser(String keyword){
+//        if(keyword == null || keyword.trim().isEmpty()){
+//            throw new RuntimeException("Từ khoá tìm kiếm không được để trống");
+//        }
+//        List<User> users = userRepository.searchUser(keyword.trim());
+//        if(users.isEmpty()){
+//            throw new RuntimeException("Không tìm thấy user");
+//        }
+//        return users;
+//    }
 
 
 }

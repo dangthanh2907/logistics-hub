@@ -47,8 +47,8 @@ public class OrderService {
     // hàm tạo order
     public Order createOrder (Order order , MultipartFile image){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // SecurityContextHolder class của Spring Security dùng để truy cập SecurityContext của request hiện tại.
-        String username = authentication.getName(); // ấy username của người tạo đơn
-        User user = userRepository.findByUsername(username)
+        String phonenumber = authentication.getName(); // ấy Phonenumber của người tạo đơn
+        User user = userRepository.findByPhoneNumber(phonenumber)
                 .orElseThrow(() ->
                         new RuntimeException("Không tìm thấy User"));
         order.setUser(user);
@@ -69,9 +69,9 @@ public class OrderService {
     //hàm lấy order theo id driver
     public List<OrderResponseDTO> getALLorder_dto (){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // lấy phần nội dung cảu auth, đã lưu ở phần security
-        String username = authentication.getName(); // lấy phaanf username ra
+        String phonenumber = authentication.getName(); // lấy phaanf Phonenumber ra
 
-         List<Order> orders =  orderRepository.findAllByDriverprofile_User_Username(username);
+         List<Order> orders =  orderRepository.findAllByDriverprofile_User_PhoneNumber(phonenumber);
          return orders.stream().map(order -> cenvertOrder(order)).toList();
     }
 
@@ -84,8 +84,8 @@ public class OrderService {
     // hàm ly các order đã hoàn thành theo tài xế
     public List<OrderResponseDTO> getorderfinis(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
-        List<Order> orders = orderRepository.findByStatusAndDriverprofile_User_Username("DELIVERED",username); // kiếm theo trạng thái đã giao
+        String phonenumber = authentication.getName();
+        List<Order> orders = orderRepository.findByStatusAndDriverprofile_User_PhoneNumber("DELIVERED",phonenumber); // kiếm theo trạng thái đã giao
         return orders.stream().map(order -> cenvertOrder(order)).toList();
     }
 
@@ -94,10 +94,12 @@ public class OrderService {
     @Transactional //transaction để khoá chéo khi mà thay đổi traạng thái
     public OrderResponseDTO assignDriver(Long orderId){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); //lấy phần nội dung của auth, đã lưu ở phần security
-        String username = authentication.getName(); // ấy username của driver
+        String phonenumber = authentication.getName(); // ấy Phonenumber của driver
         //System.out.println("Tên của thằng driver là:"+authentication.getName());
-        DriverProfile driverProfile = driverRepository.findByUser_Username(username).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));// lấy thông tin của driver đó
-        System.out.println("Thông tin của thằng driver là:"+driverProfile);
+        System.out.println("Authentication name: " + authentication.getName());
+        System.out.println("Principal: " + authentication.getPrincipal());
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng số điện thoại"));// lấy thông tin của driver đó
+        //System.out.println("Thông tin của thằng driver là:"+driverProfile);
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         if(order.getDriverprofile() != null || !order.getStatus().equals("PENDING")) {
             throw new RuntimeException("Đơn hàng đã có tài xế ");
@@ -123,8 +125,8 @@ public class OrderService {
     public OrderResponseDTO changestatusArrived_pickingup(Long orderId){
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // lấy phần thông tin ở trogn security
-        String username = authentication.getName();// lấy  username
-        DriverProfile driverProfile = driverRepository.findByUser_Username(username).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
+        String phonenumber = authentication.getName();// lấy  Phonenumber
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
         // kiểm tra xem đơn hàng có phải của tài xế hay không
         if(order.getDriverprofile() == null || !order.getDriverprofile().getDriveid().equals(driverProfile.getDriveid())){
             throw new RuntimeException("Đơn hàng không thuộc về tài xế này");
@@ -146,8 +148,8 @@ public class OrderService {
     public OrderResponseDTO changestatusArrived_pickedup(Long orderId){
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // lấy phần thông tin ở trogn security
-        String username = authentication.getName();// lấy  username
-        DriverProfile driverProfile = driverRepository.findByUser_Username(username).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
+        String phonenumber = authentication.getName();// lấy  Phonenumber
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
         // kiểm tra xem đơn hàng có phải của tài xế hay không
         if(order.getDriverprofile() == null || !order.getDriverprofile().getDriveid().equals(driverProfile.getDriveid())){
             throw new RuntimeException("Đơn hàng không thuộc về tài xế này");
@@ -169,8 +171,8 @@ public class OrderService {
     public OrderResponseDTO changestatusArrived_delivery(Long orderId){
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // lấy phần thông tin ở trogn security
-        String username = authentication.getName();// lấy  username
-        DriverProfile driverProfile = driverRepository.findByUser_Username(username).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
+        String phonenumber = authentication.getName();// lấy  Phonenumber
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
         // kiểm tra xem đơn hàng có phải của tài xế hay không
         if(order.getDriverprofile() == null || !order.getDriverprofile().getDriveid().equals(driverProfile.getDriveid())){
             throw new RuntimeException("Đơn hàng không thuộc về tài xế này");
@@ -191,8 +193,8 @@ public class OrderService {
     public OrderResponseDTO changestatusdelivered(Long orderId){
         Order order = orderRepository.findById(orderId).orElseThrow(()-> new RuntimeException("Không tìm thấy đơn hàng"));
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); // lấy phần thông tin ở trogn security
-        String username = authentication.getName();// lấy  username
-        DriverProfile driverProfile = driverRepository.findByUser_Username(username).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
+        String phonenumber = authentication.getName();// lấy  Phonenumber
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber).orElseThrow(() -> new RuntimeException("Không tìm thấy driver bằng username"));
         // kiểm tra xem đơn hàng có phải của tài xế hay không
         if(order.getDriverprofile() == null || !order.getDriverprofile().getDriveid().equals(driverProfile.getDriveid())){
             throw new RuntimeException("Đơn hàng không thuộc về tài xế này");
@@ -240,8 +242,8 @@ public class OrderService {
                 .build();
 
         if(order.getDriverprofile() != null ){
-            dto.setDriverName(order.getDriverprofile().getUser().getUsername());
-            dto.setDriverPhone(order.getDriverprofile().getUser().getPhoneNumber());
+            dto.setDriverName(order.getDriverprofile().getUser().getPhoneNumber());
+
             dto.setDriverLicensePlate(order.getDriverprofile().getLicensePlace());
         }
         return dto;

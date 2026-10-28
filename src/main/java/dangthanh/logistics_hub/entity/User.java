@@ -22,8 +22,11 @@ public class User {
     @Column(name = "UserID")
     private Long user_Id;
 
-    @Column(name = "Username" , length = 50, unique = true , nullable = false)
-    private String username;
+    @Column(name = "Phone_number" , length = 50, unique = true , nullable = false)
+    private String phoneNumber;
+
+    @Column(name = "Fullname" , length = 50, unique = true , nullable = false)
+    private String fullName;
 
     @Column(name = "PasswordHash", nullable = false)
     private  String passwordHash;
@@ -31,12 +34,12 @@ public class User {
     @Column(name = "Role", length = 20,nullable = false )
     private String role;
 
-    @Builder.Default
-    @Column(name = "Status", length = 20)
-    private String status = "ACTIVE";
+    @Column(name = "Email", length = 20,nullable = false )
+    private String email;
 
-    @Column(name = "Phone_number", length = 15)
-    private String phoneNumber;
+    @Column(name = "Status", length = 20,nullable = false )
+    private String status;
+
 
     @Column(name = "Address")
     private String address;

@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface OrderRepository extends JpaRepository<Order,Long> {
     List<Order> findAllByStatusAndDriverprofileIsNull(String status); // tìm kiếm các order có status là PENDING và chưa có tài xế là driverisnull "
 
-    List<Order> findAllByDriverprofile_User_Username(String username); // kiếm các đơn hàng theo tài xế
+    List<Order> findAllByDriverprofile_User_PhoneNumber(String Phonenumber); // kiếm các đơn hàng theo tài xế
 
-    List<Order> findByStatusAndDriverprofile_User_Username(String status,String username); //kiếm order theo status
+    List<Order> findByStatusAndDriverprofile_User_PhoneNumber(String status,String Phonenumber); //kiếm order theo status
 }

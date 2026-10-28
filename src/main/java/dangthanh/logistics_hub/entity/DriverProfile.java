@@ -39,9 +39,21 @@ public class DriverProfile {
     @Column(name = "Location_current",length = 100)
     private String location_current;
 
-    @Column(name = "Status", length = 20)
+    @Column(name = "Status_work", length = 20)
     private String status_work = "OFFLINE"; //AVAILABLE ,BUSY,AVAILABLE
 
+
+    @Column(name = "LicenseFrontUrl",length = 1000)
+    private String licenseFrontUrl; // Ảnh mặt trước bằng lái
+
+    @Column(name = "LicenseBackUrl",length = 1000)
+    private String licenseBackUrl;  // Ảnh mặt sau bằng lái
+
+    @Column(name = "Vehicle_registrationFrontUrl",length = 1000)
+    private String vehicle_registrationFrontUrl; // Ảnh mặt trước giấy tờ xe
+
+    @Column(name = "Vehicle_registrationBackUrl",length = 1000)
+    private String vehicle_registrationBackUrl;  // Ảnh mặt sau giấy tờ xe
 
 
 

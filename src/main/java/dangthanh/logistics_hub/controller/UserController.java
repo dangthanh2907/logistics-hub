@@ -1,8 +1,10 @@
 package dangthanh.logistics_hub.controller;
 
+import dangthanh.logistics_hub.dto.UserResposeDTO;
 import dangthanh.logistics_hub.entity.User;
 import dangthanh.logistics_hub.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,19 +33,25 @@ public class UserController {
     }
 
 
-    @PutMapping("/{id}/deactivate") // hàm vô hiệu hoá tài khoản
-    public User deactivateUser(@PathVariable Long id){
-        return userService.deactivateUser(id);
+    @PreAuthorize("hasRole('SENDER')")
+    @GetMapping("/search")
+    public UserResposeDTO searchuser(){
+        return userService.searchUser();
     }
 
-    @PutMapping("/{id}/reactivate") // hàm kích loại lại tài khoản
-    public User reactivateUser( @PathVariable Long id){
-        return userService.reactivateUser(id);
-    }
-    // hàm Tìm kiếm user
-    @GetMapping("/search")
-    public List<User> searchUser (@RequestParam(value = "keyword", required = false) String keyword){ //@RequestParam để lấy các ký tự ở phía sau URL
-        return userService.searchUser(keyword);
-    }
+//    @PutMapping("/{id}/deactivate") // hàm vô hiệu hoá tài khoản
+//    public User deactivateUser(@PathVariable Long id){
+//        return userService.deactivateUser(id);
+//    }
+//
+//    @PutMapping("/{id}/reactivate") // hàm kích loại lại tài khoản
+//    public User reactivateUser( @PathVariable Long id){
+//        return userService.reactivateUser(id);
+//    }
+//    // hàm Tìm kiếm user
+//    @GetMapping("/search")
+//    public List<User> searchUser (@RequestParam(value = "keyword", required = false) String keyword){ //@RequestParam để lấy các ký tự ở phía sau URL
+//        return userService.searchUser(keyword);
+//    }
 
 }

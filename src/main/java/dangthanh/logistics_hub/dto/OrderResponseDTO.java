@@ -39,6 +39,7 @@ public class OrderResponseDTO {
     private LocalDateTime pickupDeadline;
 
     private String senderName;
+    private String fullName;
     private String senderPhone;
     private String senderAddress;
 
