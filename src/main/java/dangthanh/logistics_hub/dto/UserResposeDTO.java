@@ -14,4 +14,6 @@ public class UserResposeDTO {
     private String phoneNumer;
     private String fullName;
     private String address;
+    private String vehicleType;
+    private String vehicleNumber;
 }

@@ -26,7 +26,7 @@ import static com.cloudinary.AccessControlRule.AccessType.token;
 
 public class AuthController {
 
-
+    @Autowired
     private AuthService authService;
 
     @PostMapping("/login")
@@ -35,7 +35,7 @@ public class AuthController {
         return ResponseEntity.ok(response); // tra về cho ResponseEntity để spring trar về chp client
     }
 
-    @PostMapping(value = "/register", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/register")
     public ResponseEntity<?> registerUser(
             @RequestParam("form_register") String formRegisterJson, // Nhận chuỗi JSON chứa thông tin User/Driver
             @RequestParam(value = "licenseFront", required = false) MultipartFile licenseFront,

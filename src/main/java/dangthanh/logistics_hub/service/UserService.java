@@ -1,8 +1,10 @@
 package dangthanh.logistics_hub.service;
 
 import dangthanh.logistics_hub.dto.UserResposeDTO;
+import dangthanh.logistics_hub.entity.DriverProfile;
 import dangthanh.logistics_hub.entity.Order;
 import dangthanh.logistics_hub.entity.User;
+import dangthanh.logistics_hub.repository.DriverRepository;
 import dangthanh.logistics_hub.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,8 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private DriverRepository driverRepository;
 
     //hàm lấy các user
     public List<User> getAlluser(){
@@ -68,10 +72,14 @@ public class UserService {
 
     //hàm lấy thông tin của user
     public UserResposeDTO convert(User user){
+
+        DriverProfile driverProfile = driverRepository.findByUser(user).orElse(null);
         UserResposeDTO userResposeDTO = UserResposeDTO.builder()
                 .fullName(user.getFullName())
                 .phoneNumer(user.getPhoneNumber())
                 .address(user.getAddress())
+                .vehicleNumber(driverProfile.getVehicle_number())
+                .vehicleType(driverProfile.getVehicle_type())
                 .build();
         return userResposeDTO;
     }

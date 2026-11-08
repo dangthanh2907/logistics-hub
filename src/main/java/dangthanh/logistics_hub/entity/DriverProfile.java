@@ -27,21 +27,17 @@ public class DriverProfile {
     private User user;
 
 
-    @Column(name = "LicensePlace", length = 20, nullable = false)
-    private String licensePlace;
-
-    @Column(name = "Vehicletype", length = 50)
-    private String vehicletype;
-
-    @Column(name = "DrivingLicese", length = 50)
-    private  String drivinglicese;
-
     @Column(name = "Location_current",length = 100)
     private String location_current;
 
-    @Column(name = "Status_work", length = 20)
-    private String status_work = "OFFLINE"; //AVAILABLE ,BUSY,AVAILABLE
+    @Column(name = "Vehicle_type",length = 100)
+    private String vehicle_type;
 
+    @Column(name = "Vehicle_number",length = 100)
+    private String vehicle_number;
+
+    @Column(name = "Status_work", length = 20)
+    private String status_work; //AVAILABLE ,BUSY,
 
     @Column(name = "LicenseFrontUrl",length = 1000)
     private String licenseFrontUrl; // Ảnh mặt trước bằng lái
@@ -54,7 +50,6 @@ public class DriverProfile {
 
     @Column(name = "Vehicle_registrationBackUrl",length = 1000)
     private String vehicle_registrationBackUrl;  // Ảnh mặt sau giấy tờ xe
-
 
 
 }

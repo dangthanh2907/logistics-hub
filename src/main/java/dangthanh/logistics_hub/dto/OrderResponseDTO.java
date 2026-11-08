@@ -46,6 +46,5 @@ public class OrderResponseDTO {
 
     private String driverName;
     private String driverPhone;
-    private String driverLicensePlate;
 
 }

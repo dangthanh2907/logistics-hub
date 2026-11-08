@@ -11,4 +11,6 @@ public class RegisterRequest {
     private String password;
     private String role;
     private String email;
+    private String vehicle_type;
+    private String vehicle_number;
 }

@@ -104,9 +104,9 @@ public class OrderService {
         if(order.getDriverprofile() != null || !order.getStatus().equals("PENDING")) {
             throw new RuntimeException("Đơn hàng đã có tài xế ");
         }
-        if(driverProfile.getLicensePlace() == null){
-            throw  new RuntimeException("Tài xế chưa có giấy phép lái xe");
-        }
+//        if(driverProfile.getLicensePlace() == null){
+//            throw  new RuntimeException("Tài xế chưa có giấy phép lái xe");
+//        }
         if(driverProfile.getStatus_work().equals("BUSY") == true){
             throw new RuntimeException("Tài xế đang bận giao đơn khác, không thể nhận đơn");
         }
@@ -214,6 +214,7 @@ public class OrderService {
         return cenvertOrder(orderdto);
     }
 
+
     // hàm lấy thông tin để chuyển qua dto
     private OrderResponseDTO cenvertOrder (Order order){
         OrderResponseDTO dto = OrderResponseDTO.builder()
@@ -242,9 +243,9 @@ public class OrderService {
                 .build();
 
         if(order.getDriverprofile() != null ){
-            dto.setDriverName(order.getDriverprofile().getUser().getPhoneNumber());
-
-            dto.setDriverLicensePlate(order.getDriverprofile().getLicensePlace());
+            dto.setDriverName(order.getDriverprofile().getUser().getFullName());
+            dto.setDriverPhone(order.getDriverprofile().getUser().getPhoneNumber());
+            //dto.setDriverLicensePlate(order.getDriverprofile().getLicensePlace());
         }
         return dto;
     }

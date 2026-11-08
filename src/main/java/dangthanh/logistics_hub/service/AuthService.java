@@ -25,18 +25,21 @@ public class AuthService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
     @Autowired
     private DriverRepository driverRepository;
 
     @Autowired
     private CloudinaryService cloudinaryService;
 
+
+    // hàm dng nhập
     public JwtResponse authenticateUser(LoginRequest loginRequest){
         User user = userRepository.findByPhoneNumber(loginRequest.getPhonenumber()).orElseThrow(()-> new RuntimeException("Không tìm thấy tài khoản"));// vì optinal trả về 2 trường hợp nên phải có orElse để khi optinal trống thì nép lỗi còn khi có user thì gắn vào user
         if(!passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash())){
             throw new RuntimeException("Mật khẩu không chính xác");
         }
-        String token = jwtUtils.genarateJwtToken(user.getPhoneNumber(), user.getRole());
+        String token = jwtUtils.genarateJwtToken(user.getPhoneNumber(), user.getRole()); // tạo JWT
         return new JwtResponse(token, user.getRole());
     }
 
@@ -92,6 +95,9 @@ public class AuthService {
                     .licenseBackUrl(licenseBackUrl)
                     .vehicle_registrationFrontUrl(vehicleRegFrontUrl)
                     .vehicle_registrationBackUrl(vehicleRegBackUrl)
+                    .vehicle_number(request.getVehicle_number())
+                    .vehicle_type(request.getVehicle_type())
+                    .status_work("OFFLINE")
                     .build();
 
             driverRepository.save(driverProfile);

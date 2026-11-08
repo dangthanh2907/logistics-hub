@@ -34,7 +34,7 @@ public class User {
     @Column(name = "Role", length = 20,nullable = false )
     private String role;
 
-    @Column(name = "Email", length = 20,nullable = false )
+    @Column(name = "Email", length = 225,nullable = false )
     private String email;
 
     @Column(name = "Status", length = 20,nullable = false )

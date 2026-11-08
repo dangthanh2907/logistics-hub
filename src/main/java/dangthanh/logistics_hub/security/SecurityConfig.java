@@ -42,7 +42,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests( // authorizeHttpRequests là phương thức dùng để cấu hình quyền truy cập cho các http n sẽ cùng cung 1 đối tượng để cấu hình
                     auth -> auth
-                            .requestMatchers("/api/auth/**").permitAll() //requestMatchers dùng để chọn những cái request nào sẽ đuocwj áp dụng
+                            .requestMatchers("/api/auth/**", "/error").permitAll() //requestMatchers dùng để chọn những cái request nào sẽ đuocwj áp dụng
                             .anyRequest().authenticated() // các request khác càn phải có xác nhận mới được đi qua
                 );
 
