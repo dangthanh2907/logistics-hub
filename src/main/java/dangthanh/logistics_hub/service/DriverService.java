@@ -48,6 +48,10 @@ public class DriverService {
                 .totalEarnings(totalEarnings)
                 .completedTrips(completedTrips)
                 .total_trip(total_trip)
+                // ✏️ MỚI: thêm thống kê đánh giá của tài xế: điểm sao trung bình và tổng số lượt đánh giá,
+                //   tính bằng query trong OrderRepository (chỉ tính các đơn người gửi đã chấm sao)
+                .averageRating(orderRepository.average_rating(user.getPhoneNumber()))
+                .ratingCount(orderRepository.rating_count(user.getPhoneNumber()))
                 .build();
     }
 
@@ -62,6 +66,27 @@ public class DriverService {
 
 
 
+
+    // ✏️ MỚI: tài xế bật/tắt trực ca. online=true -> AVAILABLE, false -> OFFLINE.
+    // Không cho đổi khi đang BUSY (đang chở đơn), BUSY chỉ được trả về AVAILABLE khi giao xong.
+    public String updateWorkStatus(boolean online){
+        // ✏️ MỚI: SecurityContextHolder = nơi Spring Security giữ thông tin người đang đăng nhập (lấy từ JWT);
+        //   getName() trả về SĐT của tài xế -> ta chỉ đổi trạng thái của CHÍNH MÌNH, không nhận id từ client.
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String phonenumber = authentication.getName();
+        // ✏️ MỚI: tìm hồ sơ tài xế theo SĐT; Optional.orElseThrow = có thì lấy, không có thì ném lỗi
+        DriverProfile driverProfile = driverRepository.findByUser_PhoneNumber(phonenumber)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy hồ sơ tài xế"));
+        // ✏️ MỚI: đang BUSY (đang chở đơn) thì cấm đổi, nếu cho tắt trực ca giữa chừng sẽ làm hỏng luồng giao hàng.
+        //   Viết "BUSY".equals(x) thay vì x.equals("BUSY") để không bị NullPointerException khi x là null.
+        if ("BUSY".equals(driverProfile.getStatus_work())) {
+            throw new RuntimeException("Bạn đang có đơn chưa giao xong, không thể đổi trạng thái trực ca");
+        }
+        // ✏️ MỚI: toán tử ba ngôi: online = true -> "AVAILABLE" (sẵn sàng nhận đơn), false -> "OFFLINE" (nghỉ, không nhận đơn)
+        driverProfile.setStatus_work(online ? "AVAILABLE" : "OFFLINE");
+        // ✏️ MỚI: save() lưu xuống DB và trả về bản đã lưu; ta trả trạng thái mới để app hiển thị
+        return driverRepository.save(driverProfile).getStatus_work();
+    }
 
 //    // hàm tạo driver
 //    public DriverProfile create_driver(DriverProfile driverProfile){

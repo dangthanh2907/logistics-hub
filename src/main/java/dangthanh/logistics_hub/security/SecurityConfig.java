@@ -4,10 +4,12 @@ package dangthanh.logistics_hub.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -34,7 +36,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http  )throws Exception{//HttpSecurity đối tượng dùng để cấu hình bảo mâtj cho các http  request
         http //khai báo với springboot rằng hãy cấu hình theo dưới dây
                 .csrf(AbstractHttpConfigurer::disable) //tắt cơ chế bảo vệ web trueyeefn thống , web truyền thống thường gửi ằng cookie nên có nó để kiểm tra nhưng giờ dùng jwt
-
+                // ✏️ MỚI: bật CORS (cho phép web/app ở domain khác gọi API). withDefaults() = dùng cấu hình mặc định,
+                // nếu thiếu dòng này Spring Security sẽ chặn request CORS trước khi @CrossOrigin kịp xử lý.
+                .cors(Customizer.withDefaults()) // cho @CrossOrigin hoạt động cùng Spring Security
+                // ✏️ MỚI: STATELESS = server không lưu session (không nhớ người dùng giữa các request),
+                // mỗi request phải tự gửi kèm token JWT để chứng minh danh tính.
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) //không tạo session, chỉ dùng JWT
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(customAuthenticationEntryPoint) // Bắt lỗi 401 hết hạn
                         .accessDeniedHandler(accessDeniedHandler)     // Bắt lỗi 403 co token nhưng không đủ quyền

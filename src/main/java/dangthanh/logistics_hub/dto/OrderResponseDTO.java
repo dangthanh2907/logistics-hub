@@ -29,6 +29,9 @@ public class OrderResponseDTO {
     private String weight;
     private String sealNumber;
     private String imageUrl;
+    // ✏️ MỚI: loại container của đơn (map từ Order.containerTypes) để app hiển thị
+    private String containerTypes;
+
 
     private LocalDateTime createdAt;
     private LocalDateTime assignedAt;
@@ -46,5 +49,11 @@ public class OrderResponseDTO {
 
     private String driverName;
     private String driverPhone;
+
+    // ✏️ MỚI: thông tin đánh giá của sender (map từ Order.rating/ratingComment/ratedAt) để app biết đơn đã được đánh giá chưa.
+    // rating = null nghĩa là chưa đánh giá; Integer (không phải int) để có thể chứa null.
+    private Integer rating;
+    private String ratingComment;
+    private LocalDateTime ratedAt;
 
 }

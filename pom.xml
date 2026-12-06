@@ -46,6 +46,15 @@
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
+		<!-- Gửi email mã xác nhận khi quên mật khẩu -->
+		<!-- ✏️ MỚI: "starter" là gói thư viện đóng sẵn của Spring Boot. spring-boot-starter-mail kéo theo
+		     JavaMailSender (công cụ gửi email qua SMTP). Có nó, ta mới dùng được EmailService để gửi mail.
+		     Cấu hình máy chủ SMTP (host, username, password) nằm trong application.properties. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
 		<dependency>
 			<groupId>com.microsoft.sqlserver</groupId>
 			<artifactId>mssql-jdbc</artifactId>

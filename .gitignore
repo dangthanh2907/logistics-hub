@@ -32,4 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
+# Dòng này chặn MỌI file .properties khỏi git (gồm application-local.properties chứa mật khẩu)
 *.properties
+# Dấu "!" nghĩa là "ngoại lệ, KHÔNG chặn". Phải đặt SAU dòng *.properties thì mới có tác dụng
+# ✏️ MỚI: mở lại riêng file cấu hình chính (đã không còn bí mật) để commit; application-local.properties vẫn bị chặn
+!src/main/resources/application.properties

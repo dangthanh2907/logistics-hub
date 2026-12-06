@@ -54,7 +54,11 @@ public class Order {
     @Column(name = "weight")
     private String weight;
 
+
+    // ✏️ SỬA: thêm @Builder.Default. Vì class có @Builder (Lombok), nếu thiếu annotation này
+    // thì khi tạo bằng Order.builder() giá trị mặc định "PENDING" bị bỏ qua và status = null.
     @Column(name = "Status", length = 30)
+    @Builder.Default
     private String status = "PENDING"; //PENDING → ASSIGNED → DELIVERING → DELIVERED
 
     @ManyToOne
@@ -76,6 +80,10 @@ public class Order {
     @Column(name = "Note",nullable = true)
     private String note;
 
+    // ✏️ MỚI: loại container. @Column(name=...) chọn tên cột trong bảng Orders, length = 50 là độ dài tối đa,
+    // nullable = true nghĩa là cho phép để trống. Cột này tự được tạo nhờ ddl-auto=update.
+    @Column(name = "ContainerTypes",nullable = true,length = 50)
+    private String containerTypes;
 
     @Column(name = "PickupDeadline", nullable = true)
     private LocalDateTime pickupDeadline; // hạn đến kaasy hàng của tìa xế
@@ -95,11 +103,28 @@ public class Order {
     @Column(name = "DeliveredAt")
     private LocalDateTime deliveredAt;
 
-    @JoinColumn(name = "SealNumber",nullable = true)
+    // ✏️ SỬA: đổi @JoinColumn -> @Column. @JoinColumn chỉ dùng cho khoá ngoại (liên kết sang bảng khác như @ManyToOne),
+    // còn SealNumber (số seal) chỉ là 1 chuỗi thường nên phải dùng @Column.
+    @Column(name = "SealNumber",nullable = true)
     private String sealNumber;
 
     @Column(length = 1000)
     private String imageUrl;
+
+    // ✏️ MỚI: sender đánh giá tài xế sau khi đơn DELIVERED (1-5 sao), mỗi đơn chỉ đánh giá 1 lần
+    // 3 cột Rating / RatingComment / RatedAt là cột MỚI của bảng Orders, Hibernate tự thêm khi chạy lại
+    // server nhờ ddl-auto=update (không cần tự viết lệnh ALTER TABLE).
+    // Dùng Integer (không phải int) vì đơn chưa đánh giá thì giá trị là null.
+    @Column(name = "Rating")
+    private Integer rating;
+
+    // nhận xét chữ của sender, tối đa 500 ký tự
+    @Column(name = "RatingComment", length = 500)
+    private String ratingComment;
+
+    // thời điểm sender bấm đánh giá
+    @Column(name = "RatedAt")
+    private LocalDateTime ratedAt;
 
 
 

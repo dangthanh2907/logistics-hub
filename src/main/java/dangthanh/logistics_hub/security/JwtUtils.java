@@ -5,12 +5,17 @@ import dangthanh.logistics_hub.dto.JwtResponse;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
 @Component
 public class JwtUtils {
-    private final String jwtSecret  = "Baomatkhongaibiethet_khodoanlam_secret-key-2026!";
+    // ✏️ SỬA: trước đây khóa bí mật (secret) viết cứng ngay trong code -> ai xem code cũng thấy, rất nguy hiểm.
+    // Giờ Spring đọc giá trị "jwt.secret" từ application.properties (hoặc biến môi trường) rồi gán vào biến này.
+    // Vì giá trị được gán lúc chạy nên biến không còn là "final" nữa.
+    @Value("${jwt.secret}")
+    private String jwtSecret;
     private final int timeToken = 86400000; // thẻ có hạn dùng 24 tiếng
 
     //hàm tạo 1 thẻ mới

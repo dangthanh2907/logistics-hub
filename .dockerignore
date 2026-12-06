@@ -1,0 +1,10 @@
+# ✏️ MỚI (đợt 3): loại các file không cần/không được đưa vào image Docker (đặc biệt là file bí mật application-local.properties)
+# target: thư mục build cũ trên máy, image sẽ tự build lại
+target
+# .idea, .git, .postman, postman: file của IDE/git/Postman, không cần để chạy server
+.idea
+.git
+.postman
+postman
+# file chứa bí mật, tuyệt đối không đưa vào image
+application-local.properties

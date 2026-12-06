@@ -18,6 +18,8 @@ public interface UserRepository extends JpaRepository<User,Long> {
 //    List<User> searchUser(@Param("keyword") String keyword); //param để lấy keywold để vào câu query
 
 
-    Optional<User> findByPhoneNumber(String fullname);// optional là 1 class java dùng để chưuas 1  giá trị có thể có hoặc không có, bởi vì chỉ tùm đúng 1 user nên dùng findby
+    // ✏️ SỬA: chỉ đổi tên tham số fullname -> phoneNumber cho đúng nghĩa (hàm vốn tìm theo số điện thoại, logic không đổi).
+    // Spring Data tự sinh truy vấn từ tên hàm: findBy + PhoneNumber => WHERE phoneNumber = ?
+    Optional<User> findByPhoneNumber(String phoneNumber);// optional là 1 class java dùng để chưuas 1  giá trị có thể có hoặc không có, bởi vì chỉ tùm đúng 1 user nên dùng findby
 }
 
